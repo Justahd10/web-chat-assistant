@@ -1,0 +1,34 @@
+{
+  "resource": {
+    "baseUrl": "http://localhost:3000/api",
+     "endpoints": {
+      "/messages": {
+        "GET": {
+          "properties": {
+            "headers": {
+              "Content-Type": "application/json"
+            }
+          },
+          "interceptors": {
+            "req": [],
+            "res": []
+          }
+        }
+      }
+     } 
+  },
+  "auth": {
+    "baseUrl": "http://localhost:3000/api/auth",
+    "endpoints": {
+      "/login": {
+        "GET": {
+          "properties": {
+            "headers": {
+              "Content-Type": "application/json"
+            }
+          }
+        }
+      }
+    }
+  }
+}

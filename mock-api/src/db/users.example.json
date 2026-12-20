@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "identify": {
+        "email": "maria@gmail.com",
+        "password": "$2a$12$i43JrlEQrbiX/lxl7JJdpethmIPC.eP4D.pFob14q12puLkqc9yiq",
+        "role": "user"
+      }
+    }
+  ]
+}

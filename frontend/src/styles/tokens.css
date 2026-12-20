@@ -1,0 +1,59 @@
+:root {
+  /* Dimension - Spacing */
+  --spacing-1: 0.3125rem; /* 5px */
+  --spacing-2: 0.625rem; /* 10px */
+  --spacing-3: 1.25rem; /* 20px */
+  --spacing-4: 2.5rem; /* 40px */
+
+  /* Dimensions - Width... */
+
+  /* Dimensions - height... */
+
+  /* Border - radius */
+  --radius-full: 9999px;
+  --radius-1: 0.3125rem; /* 5px */
+  --radius-2: 0.625rem; /* 10px */
+  --radius-3: 1.25rem; /* 20px */
+  --radius-4: 1.875rem; /* 30px */
+
+  /* Colours - base*/
+  --color-white-100: #ffff;
+  --color-gray-100: rgb(189, 189, 189);
+  --color-black-100: #263247;
+  --color-black-200: #000000;
+  --color-red-100: #be0909;
+  --color-green-100: #078b1d;
+
+  /* Colours - application monoccromatic theme... */
+
+  /* Typograph - Font family */
+  --font-family-1: Inter;
+  --font-family-2: Poppins;
+  --font-family-3: Open sans;
+  --font-family-4: Roboto, sans-serif;
+
+  /* Typograph - Font sizes */
+  --font-size-1: 0.875rem; /* 14px */
+  --font-size-2: 1rem; /* 16px */
+  --font-size-3: 1.25rem; /* 20px */
+  --font-size-4: 1.5rem; /* 24px */
+  --font-size-5: 2rem; /* 32px */
+
+  /* Typograph - Font weight */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semi-bold: 600;
+  --weight-bold: 700;
+
+  /* Box shadow */
+  --box-shadow-1: 0 0 5px var(--color-gray-100);
+}
+
+:root {
+  --body-text-color: var(--color-black-100);
+  --err-text-color: var(--color-red-100);
+  --success-text-color: var(--color-green-100);
+
+  --font-body-text: var(--weight-regular) var(--font-size-2)
+    var(--font-family-2);
+}
