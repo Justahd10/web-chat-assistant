@@ -14,21 +14,34 @@
             "res": []
           }
         }
-      }
-     } 
-  },
-  "auth": {
-    "baseUrl": "http://localhost:3000/api/auth",
-    "endpoints": {
-      "/login": {
+      },
+      "/products/:slug": {
         "GET": {
           "properties": {
             "headers": {
               "Content-Type": "application/json"
             }
+          },
+          "interceptors": {
+            "req": [],
+            "res": []
+          }
+        }
+      },
+      "/agents/message": {
+        "POST": {
+          "properties": {
+            "method": "POST",
+            "headers": {
+              "Content-Type": "application/json"
+            }
+          },
+          "interceptors": {
+            "req": [],
+            "res": []
           }
         }
       }
-    }
+     } 
   }
 }
