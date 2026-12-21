@@ -1,11 +1,9 @@
-import authRoutes from "../routes/auth.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const resourceFolder = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "db"
+  "..", "db"
 );
 
 /**
@@ -17,11 +15,5 @@ const resourceFolder = path.join(
 
 /** @type {Record<string, srvConfig>} */
 export default {
-  "srv1": {
-    port: "3000",
-    hostname: "localhost",
-    domainServices: [
-      [path.join(resourceFolder, "users.json"), authRoutes]
-    ]
-  }
+
 }
