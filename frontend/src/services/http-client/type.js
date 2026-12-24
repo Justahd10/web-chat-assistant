@@ -9,8 +9,9 @@
 /**
  * @typedef {object} ReqResultInterface
  * @property {boolean} success
+ * @property {string | null} timestamp
  * @property {ResultErrorInterface | string | null} error
- * @property {object | null} data
+ * @property {Record<string, unknown> | null} data
  */
 
 /**

@@ -1,7 +1,7 @@
 import { handleReqConf, resolveReqFormat } from "./request-builder";
 import handleResStatus from "./response-handler";
-import appendRequestInterceptors from "./intercepetors/request-interceptors";
-import appendResponseInterceptors from "./intercepetors/response-interceptors";
+import appendRequestInterceptors from "./interceptors/request-interceptors";
+import appendResponseInterceptors from "./interceptors/response-interceptors";
 
 /**
  * @param {import("../../type.js").ReqResultInterface} reqResult
@@ -42,6 +42,7 @@ export function handleReqResult(reqResult){
 export default async function request(req) {
   let reqResult = {
     'success': true,
+    'timestamp': null,
     'error': null,
     'data': null
   }

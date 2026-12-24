@@ -1,40 +1,15 @@
 {
   "resource": {
-    "baseUrl": "http://localhost:3000/api",
+    "baseUrl": "http://localhost:3000",
      "endpoints": {
-      "/messages": {
-        "GET": {
-          "properties": {
-            "headers": {
-              "Content-Type": "application/json"
-            }
-          },
-          "interceptors": {
-            "req": [],
-            "res": []
-          }
-        }
-      },
-      "/products/:slug": {
-        "GET": {
-          "properties": {
-            "headers": {
-              "Content-Type": "application/json"
-            }
-          },
-          "interceptors": {
-            "req": [],
-            "res": []
-          }
-        }
-      },
       "/agents/message": {
         "POST": {
           "properties": {
             "method": "POST",
             "headers": {
               "Content-Type": "application/json"
-            }
+            },
+            "credentials": "include"
           },
           "interceptors": {
             "req": [],
