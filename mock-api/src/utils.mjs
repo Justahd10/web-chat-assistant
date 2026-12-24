@@ -1,7 +1,7 @@
 /**
  * @param {import('./routes/type.mjs').ResponseResolver} param0
  */
-export function resolveResponse({res, type, status, values = null }) {
+export function resolveResponse({ res, type, status, values = null }) {
   switch (type) {
 
     case "error":
@@ -14,10 +14,9 @@ export function resolveResponse({res, type, status, values = null }) {
     case "success":
       res.locals.payload = {
         ...res.locals.payload,
-        ...values
+        data: values
       }
   };
-
   return res.status(status).json(
     res.locals.payload
   );

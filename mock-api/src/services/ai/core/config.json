@@ -1,0 +1,10 @@
+[
+  {
+    "key": "assistant",
+    "model": "gpt-6-luna",
+    "tools": [
+      "getProductByName"
+    ],
+    "outputName": "assistant_response"
+  }
+]
