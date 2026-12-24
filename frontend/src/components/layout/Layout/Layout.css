@@ -1,0 +1,12 @@
+.layout {
+  display: grid;
+  grid-template-areas: "navbar" "content" "footer";
+  grid-template-rows: 100px minmax(0, 1fr) 100px;
+  height: 100%;
+}
+
+.layout-content {
+  grid-area: content;
+  width: 100%;
+  min-height: 0;
+}

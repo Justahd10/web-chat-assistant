@@ -1,11 +1,51 @@
-// pages..
-
-// contexts ..
-
 import { createBrowserRouter } from "react-router";
 
-const router = createBrowserRouter([
+// Pages
+import ProductDetailsPage from "./components/pages/ProductDetailsPage/ProductDetailsPage.jsx";
+import ProductListPage from "./components/pages/ProductListPage/ProductListPage.jsx";
+import HomePage from "./components/pages/HomePage/HomePage.jsx";
 
-])
+// Layouts
+import Layout from "./components/layout/Layout/Layout.jsx";
 
-export default router
+// Contexts...
+
+const router = createBrowserRouter(
+  [
+    {
+      path: "/home",
+      element: <Layout />,
+      children: [
+        {
+          index: true,
+          element: <HomePage />
+        }
+      ]
+    },
+    {
+      path: "/products/:productSlug",
+      element: <Layout />,
+      children: [
+        {
+          index: true,
+          element: <ProductDetailsPage />,
+        },
+      ],
+    },
+    {
+      path: "/collections/:collectionSlug",
+      element: <Layout />,
+      children: [
+        {
+          index: true,
+          element: <ProductListPage />,
+        },
+      ],
+    },
+  ],
+  {
+    basename: "/app",
+  },
+);
+
+export default router;

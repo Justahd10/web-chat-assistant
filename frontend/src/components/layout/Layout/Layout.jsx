@@ -1,0 +1,30 @@
+import NavBar from "../NavBar/NavBar.jsx";
+import Footer from "../Footer/Footer.jsx";
+import AiChat from "../AiChat/AiChat.jsx";
+import AiChatWidget from "../AiChat/AiChatWidget.jsx";
+import { Outlet } from "react-router";
+import { useAiChat } from "../../../contexts/AiChatContext.jsx";
+import "./Layout.css";
+
+export default function Layout() {
+  const { isVisible } = useAiChat();
+
+  return (
+    <div className="layout">
+      <NavBar></NavBar>
+      <div className="layout-content">
+        <Outlet />
+      </div>
+      <AiChatWidget />
+
+      {isVisible && (
+        <AiChat.Root>
+          <AiChat.Header label="Assistente da loja" />
+          <AiChat.Messages />
+          <AiChat.Footer />
+        </AiChat.Root>
+      )}
+      <Footer></Footer>
+    </div>
+  );
+}
