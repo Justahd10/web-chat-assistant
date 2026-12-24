@@ -2,8 +2,6 @@
 
 ## Respostas de erros
 
-### Estrutura:
-
 ```json
 {
     "type": "abc",
@@ -18,21 +16,42 @@
 - `code` (string): Identificador do erro específico
 - `errors` (array | string | number): Dado ou itens responsáveis pelo  erro (quando houver)
 
-
-
-### Exemplos
-[Definir exemplos conforme a api]
-
 ## Rotas
 
-### Nome do Domínio de Serviço
+### Agentes de IA
 
-#### Método HTTP
+#### POST
 
-- **Título**:
-- **Finalidade**:
-- **URL**:
+- **Título**: Envio de mensagem para agente
+- **Finalidade**: Enviar mensagem do usuário para assistente da loja
+- **URL**: `/api/agents/message`
 - **Request**:
-- **Response (com base no status code)**
-  - **Status**:
-  - **Estrutura**:
+    ```json
+    {
+      "headers": {
+        "Content-Type": "application/json"
+      }
+    }
+    ```
+- **Response - Geração de resposta bem-sucedidade**
+  - **Status**: `200`
+  - **Estrutura - Somente resposta textual**:
+    ```json
+    {
+      "timestamp": "abc",
+      "output": {
+        "message": "abc",
+        "navigationKey": null
+      }
+    }
+    ```
+  - **Estrutura - Resposta textual e indicação de navegação**:
+    ```json
+    {
+      "timestamp": "abc",
+      "output": {
+        "message": "abc",
+        "navigationKey": "abc"
+      }
+    }
+    ```
