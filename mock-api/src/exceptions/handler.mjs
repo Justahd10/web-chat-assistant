@@ -32,7 +32,9 @@ export default (err, req, res, next) => {
       'status': 500,
       'code': "INTERNAL_SERVER_ERROR",
       'items': [
-        err.name, err.message, err.stack
+        err.name, 
+        err.message, 
+        err.stack
       ]
     }
   })

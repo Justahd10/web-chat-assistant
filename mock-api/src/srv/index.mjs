@@ -1,6 +1,7 @@
 import jsonServer from "json-server";
 const server = jsonServer.create();
 import cookieParser from "cookie-parser";
+import cors from "cors";
 
 export default class Server {
   /**
@@ -21,16 +22,20 @@ export default class Server {
     this.srv.use(jsonServer.bodyParser);
     this.srv.use(middlewares);
     this.srv.use(cookieParser());
+    this.srv.use(cors({
+      origin: "http://localhost:5173",
+      credentials: true
+    }));
   }
 
   /**
-   * @param {string} resourceName
-   * @param {import('./type').RouteConfig[]} routes
+   * @param {string} resourcePath
+   * @param {import('./type').RouteConfig[]} routesConfig
    */
-  setDomainRoutes(resourceName, routesConfig) {
+  setDomainRoutes(resourcePath, routesConfig) {
     // Set resource
     const routes = routesConfig(
-      jsonServer.router(resourceName).db
+      jsonServer.router(resourcePath).db
     );
 
     // Set routes
