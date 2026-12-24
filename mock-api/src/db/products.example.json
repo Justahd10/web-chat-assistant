@@ -1,10 +1,107 @@
 {
-  "users": [
+  "products": [
     {
       "identify": {
-        "email": "maria@gmail.com",
-        "password": "$2a$12$i43JrlEQrbiX/lxl7JJdpethmIPC.eP4D.pFob14q12puLkqc9yiq",
-        "role": "user"
+        "id": "prod-example-001",
+        "sku": "CAT-EXAMPLE-001",
+        "name": "Terço de Madeira",
+        "slug": "terco-madeira"
+      },
+      "price": {
+        "current": 24.9,
+        "previous": 29.9
+      },
+      "media": {
+        "images": {
+          "main": "/images/products/terco-madeira.jpg",
+          "alt": ["Terço de madeira com crucifixo", "Detalhe das contas de madeira"]
+        },
+        "labels": [
+          {
+            "text": "Oferta",
+            "color": "#C62828"
+          },
+          {
+            "text": "Mais vendido",
+            "color": "#2E7D32"
+          }
+        ]
+      },
+      "attributes": {
+        "weight": {
+          "value": 32,
+          "unit": "g"
+        },
+        "size": {
+          "value": 40,
+          "unit": "cm"
+        },
+        "materials": ["madeira", "metal"]
+      }
+    },
+    {
+      "identify": {
+        "id": "prod-example-002",
+        "sku": "CAT-EXAMPLE-002",
+        "name": "Bíblia Sagrada",
+        "slug": "biblia-sagrada"
+      },
+      "price": {
+        "current": 89.9,
+        "previous": 89.9
+      },
+      "media": {
+        "images": {
+          "main": "/images/products/biblia-sagrada.jpg",
+          "alt": ["Bíblia Sagrada com capa dura"]
+        },
+        "labels": []
+      },
+      "attributes": {
+        "weight": {
+          "value": 720,
+          "unit": "g"
+        },
+        "size": {
+          "value": 21,
+          "unit": "cm"
+        },
+        "materials": ["papel", "papelão"]
+      }
+    },
+    {
+      "identify": {
+        "id": "prod-example-003",
+        "sku": "CAT-EXAMPLE-003",
+        "name": "Imagem de Nossa Senhora Aparecida",
+        "slug": "imagem-nossa-senhora-aparecida"
+      },
+      "price": {
+        "current": 119.9,
+        "previous": 139.9
+      },
+      "media": {
+        "images": {
+          "main": "/images/products/imagem-aparecida.jpg",
+          "alt": []
+        },
+        "labels": [
+          {
+            "text": "Destaque",
+            "color": "#1565C0"
+          }
+        ]
+      },
+      "attributes": {
+        "weight": {
+          "value": 680,
+          "unit": "g"
+        },
+        "size": {
+          "value": 30,
+          "unit": "cm"
+        },
+        "materials": ["resina", "pintura"]
       }
     }
   ]
