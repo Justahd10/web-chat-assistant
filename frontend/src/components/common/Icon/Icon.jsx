@@ -1,4 +1,3 @@
-import "./Icon.css";
 import icons from "../../../assets/icons.jsx";
 
 /**

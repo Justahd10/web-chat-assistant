@@ -1,5 +1,3 @@
-import "./Button.css";
-
 const radiusValues = {
   primary: { borderRadius: "5px" },
   secondary: { borderRadius: "9999px" },
