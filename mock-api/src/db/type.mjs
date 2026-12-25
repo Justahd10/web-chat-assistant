@@ -1,28 +1,55 @@
 /** 
+ * @typedef {object} ProductIdentify
+ * @property {string} id
+ * @property {string} sku
+ * @property {string} name
+ * @property {string} slug
+ * @property {object} collection
+ * @property {string} collection.name
+ * @property {string} collection.slug
+ */
+
+/** 
+ * @typedef {object} ProductPrice
+ * @property {number} current
+ * @property {number} previous
+ */
+
+/** 
+ * @typedef {object} ProductImages
+ * @property {string} main
+ * @property {string[]} alt
+ */
+
+/**
+ * @typedef {object} ProductLabel
+ * @property {string} text
+ * @property {string} color
+ */
+
+/**
+ * @typedef {object} ProductMedia
+ * @property {ProductLabel[]} labels
+ * @extends {ProductImages}
+ */
+
+/** 
+ * @typedef {object} ProductAttributes
+ * @property {object} weight
+ * @property {number} weight.value
+ * @property {string} weight.unit
+ * @property {object} size
+ * @property {number} size.value
+ * @property {string} size.unit
+ * @property {string[]} materials
+ */
+
+/**
  * @typedef {object} Product
- * @property {object} identify
- * @property {string} identify.id
- * @property {string} identify.sku
- * @property {string} identify.name
- * @property {string} identify.slug
- * @property {object} price
- * @property {number} price.current
- * @property {number} price.previous
- * @property {object} media
- * @property {object} media.images
- * @property {string} media.images.main
- * @property {string[]} media.images.alt
- * @property {object[]} media.labels
- * @property {string} media.labels.text
- * @property {string} media.labels.color
- * @property {object} attributes
- * @property {object} attributes.weight
- * @property {number} attributes.weight.value
- * @property {string} attributes.weight.unit
- * @property {object} attributes.size
- * @property {number} attributes.size.value
- * @property {string} attributes.size.unit
- * @property {string[]} attributes.materials
+ * @extends {ProductIdentify}
+ * @extends {ProductPrice}
+ * @extends {ProductMedia}
+ * @extends {ProductAttributes}
  */
 
 /**
@@ -33,7 +60,11 @@
  */
 
 /**
- * @typedef {import('lowdb').LowdbSync<{'products': Product[], 'conversations': Conversation[]}} Database
+ * @typedef {import("lowdb").LowdbSync<{'products': Product[], 'conversations': Conversation[]}} Database
+ */
+
+/**
+ * @typedef {ReturnType<typeof jsonServer.router>['db']} ResourceCollection
  */
 
 export {}
