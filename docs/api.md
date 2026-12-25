@@ -55,3 +55,89 @@
       }
     }
     ```
+
+### Produtos
+
+#### GET
+
+- **Título**: Consultar produtos
+- **Finalidade**: Consultar todos os produtos da loja ou com parâmetros de buscsa
+- **URL**: `/api/product_collections/:collectionSlug`
+- **Request**:
+  ```json
+  {
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+  ```
+- **Path Parameters**:
+  - `collectionSlug`: Slug de uma coleção de um produto
+- **Response - Busca bem-sucedida com resultados**:
+  - **Status**: `200`
+  - **Estrutura**:
+    ```json
+    {
+      "timestamp": "abc",
+      "products": [
+        {
+          "identify": {
+
+          },
+          "price": {
+
+          },
+          "media": {
+
+          },
+          "attributes": {
+
+          }
+        }
+      ]
+    }
+    ```
+- **Response - Busca bem-sucedida sem resultados**:
+  - **Status**: `204`
+
+---
+
+- **Título**: Consultar produtos por nome
+- **Finalidade**: Buscar produtos por termo de consulta
+- **URL**: `/api/products?`
+- **Request**:
+  ```json
+  {
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+  ```
+- **Query Parameters**:
+  - `name`: Expressão regex do nome do produto
+- **Response - Busca bem-sucedida com resultados**:
+  - **Status**: `200`
+  - **Estrutura**:
+    ```json
+    {
+      "timestamp": "abc",
+      "products": [
+        {
+          "identify": {
+
+          },
+          "price": {
+
+          },
+          "media": {
+
+          },
+          "attributes": {
+
+          }
+        }
+      ]
+    }
+    ```
+- **Response - Busca bem-sucedida sem resultados**:
+  - **Status**: `204`
