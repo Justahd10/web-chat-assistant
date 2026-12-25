@@ -1,11 +1,5 @@
 import agentRoutes from "../routes/ai.mjs"
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-const resourceFolder = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..", "db"
-);
+import productsRoutes from "../routes/products.mjs";
 
 /**
  * @typedef {object} srvConfig
@@ -20,14 +14,14 @@ export default {
     port: "3000",
     hostname: "localhost",
     domainServices: [
-      [path.join(resourceFolder, "conversations.json"), agentRoutes]
+      ["conversations.json", agentRoutes]
     ]
   },
   "srv2": {
     port: "3001",
     hostname: "localhost",
     domainServices: [
-      
+      ["products.json", productsRoutes]
     ]
   }
 }

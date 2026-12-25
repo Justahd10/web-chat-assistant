@@ -1,14 +1,20 @@
 import jsonServer from "json-server";
-const server = jsonServer.create();
 import cookieParser from "cookie-parser";
 import cors from "cors";
 
-export default class Server {
+/**
+ * @typedef {object} ServerConfig
+ * @property {string} port
+ * @property {string} hostname
+ */
+
+class Server {
   /**
-   * @param {string} port
-   * @param {string} hostname
+   * @param {ServerConfig & {
+   *  server: import("express").Application
+   * } config
    */
-  constructor(port, hostname) {
+  constructor({ server, port, hostname }) {
     this.srv = server;
     this.port = port;
     this.hostname = hostname;
@@ -29,14 +35,12 @@ export default class Server {
   }
 
   /**
-   * @param {string} resourcePath
+   * @param {import("../db/type.mjs").ResourceCollection} resource
    * @param {import('./type').RouteConfig[]} routesConfig
    */
-  setDomainRoutes(resourcePath, routesConfig) {
+  setDomainRoutes(resource, routesConfig) {
     // Set resource
-    const routes = routesConfig(
-      jsonServer.router(resourcePath).db
-    );
+    const routes = routesConfig(resource);
 
     // Set routes
     routes.forEach(route => {
@@ -49,10 +53,10 @@ export default class Server {
   };
 
   /**
-   * @param {string} name 
+   * @param {import("../db/type.mjs").ResourceCollection} resource
    */
-  setResource(name) {
-    this.srv.use(jsonServer.router(name));
+  setResource(resource) {
+    this.srv.use(jsonServer.router(resource));
   }
 
   /** @type {import("express").ErrorRequestHandler} */
@@ -62,7 +66,23 @@ export default class Server {
 
   run() {
     this.srv.listen(this.port, this.hostname, () => {
-      console.log("Server hosted in", this.hostname, "listening on port", this.port);
+      console.log(
+        "Server hosted in", this.hostname, 
+        "listening on port", this.port
+      );
     })
   }
+}
+
+/**
+ * @param {ServerConfig} config 
+ */
+export default function createServer(config) {
+  const server = jsonServer.create();
+
+  return new Server({
+    server: server,
+    port: config.port,
+    hostname: config.hostname
+  })
 }

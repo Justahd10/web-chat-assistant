@@ -1,14 +1,20 @@
-import { config } from "dotenv";
+import agentsConfig from "../services/ai/core/config.mjs";
+import clientsConfig from "../clients/config.mjs";
+import setUpClients from "./clients-setup.mjs";
 import setUpAgents from "./agents-setup.mjs";
 import setUpServer from "./server-setup.mjs";
+import setUpDabase from "./database-setup.mjs";
 import createConvCleanUpWorker from "../workers/conv-cleanup.mjs";
-import agentsConfig from "../services/ai/core/config.json" with { type: "json" };
-
-config();
 
 export default function main() {
+  // Clients setting
+  setUpClients(clientsConfig);
+
   // Agents creation
-  setUpAgents(agentsConfig);
+  setUpAgents(agentsConfig());
+
+  // Resource collections setting
+  setUpDabase();
 
   // Application configuration
   const srvName = process.env.SRV_NAME;

@@ -1,5 +1,12 @@
+/**
+ * @typedef {keyof typeof clientErrCodes} ClientErrCode
+ */
+
 const clientErrCodes = {
   'REQUIRED_LOGIN_DATA': 400,
+  'REQUIRED_USER_INPUT': 400,
+  'REQUIRED_COLLECTION_NAME': 400,
+  'REQUERID_PRODUCT_NAME': 400,
   'INVALID_LOGIN': 401,
   'INVALID_ACCESS': 401,
   'EMAIL_ALREDY_EXISTS': 409,
@@ -12,7 +19,7 @@ const clientErrCodes = {
 
 export default class ClientSideError extends Error {
   /**
-   * @param {import('../routes/type.mjs').ClientErrCode} code
+   * @param {ClientErrCode} code
    * @param {Array | string | null} items
    */
   constructor(code, items = [] || null) {
