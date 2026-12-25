@@ -1,6 +1,7 @@
+import ClientSideError from "../exceptions/ClientSideError.mjs";
 import {
   generateAgentResponse,
-  getConversation,
+  handleConversation,
 } from "../services/ai/index.mjs";
 import { resolveResponse } from "../utils.mjs";
 
@@ -13,8 +14,16 @@ export default (db) => [
 
     /** @type {import("express").RequestHandler} */
     handler: async (req, res, next) => {
+      if (!Object.keys(req.body).includes(
+        "usrMessage", "fileSrc", "audioSrc"
+      )) {
+        throw new ClientSideError(
+          "REQUIRED_USER_INPUT"
+        )
+      };
+
       // Conversation mapping
-      await getConversation(req, db, res);
+      await handleConversation(req, db, res);
 
       // Agent response generation
       const responseResult = await generateAgentResponse(

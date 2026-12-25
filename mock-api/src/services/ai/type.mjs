@@ -11,6 +11,7 @@
  * @property {import("../type.mjs").AiAgentInterface} model
  * @property {string[]} tools
  * @property {string} outputName
+ * @property {import("openai").OpenAI} client
  */
 
 /**

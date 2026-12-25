@@ -1,8 +1,8 @@
-import OpenAI from "openai";
+import clientsRegistry from "../../clients/registry.mjs";
 import agentsRegister from "./core/registry.mjs";
 
-const conversationCookieName = "aiConversation";
-const conversationLifetimeMs = 60 * 60 * 1000;
+const conversationCookieName = "ai_conversation";
+const conversationLifetimeMs = 30 * 60 * 1000;
 
 /**
  * @param {import("../../db/type.mjs").Database} db
@@ -15,9 +15,7 @@ export async function saveConversation(db) {
   db.get("conversations")
     .push({
       id: convId,
-      expires: new Date(
-        createdAt.getTime() + conversationLifetimeMs,
-      ).toISOString(),
+      expires: getExpTime(),
       createAt: createdAt.toISOString(),
     })
     .write();
@@ -26,12 +24,32 @@ export async function saveConversation(db) {
 }
 
 /**
+ * @param {import("../../db/type.mjs").Database} db
+ * @param {string} convId 
+ */
+export function updateConversation(db, convId) {
+  const conv = db.get("conversations").find(
+    conv => conv.id === convId
+  ).value();
+
+  if (conv) {
+    conv.expires = getExpTime();
+    db.write();
+  }
+}
+
+const getExpTime = () => new Date(
+  new Date().getTime() + conversationLifetimeMs
+).toISOString()
+
+
+/**
  * @param {import("express").Request} req
  * @param {import("../../db/type.mjs").Database} db
  * @param {import("express").Response} res
  * @returns {Promise<void>}
  */
-export async function getConversation(req, db, res) {
+export async function handleConversation(req, db, res) {
   res.locals.convId = req.cookies[conversationCookieName];
 
   const conversation = res.locals.convId
@@ -42,6 +60,8 @@ export async function getConversation(req, db, res) {
 
   if (conversation && Date.parse(conversation.expires) > Date.now()) {
     res.locals.convId = conversation.id;
+    updateConversation(db, res.locals.convId);
+    createConversationCookie(res, res.locals.convId);
 
   } else {
     res.locals.convId = await saveConversation(db);
@@ -53,7 +73,7 @@ export async function getConversation(req, db, res) {
  * @returns {Promise<string>}
  */
 async function createConversation() {
-  const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+  const client = clientsRegistry.get("openai");
   const conv = await client.conversations.create();
 
   return conv.id;
@@ -82,12 +102,14 @@ export async function generateAgentResponse(res, req, agentKey) {
   const agent = agentsRegister.get(agentKey);
 
   if (!agent) {
-    throw new Error("Not agent associeted with key", agentKey);
-  }
+    throw new Error("No agent associeted with key", agentKey);
+  };
 
   const result = await agent.createResponse(
-    res.locals.convId,
-    req.body.usrMessage,
+    res.locals.convId, [{
+      type: "input_text",
+      content: req.body.usrMessage
+    }]
   );
 
   return result;
