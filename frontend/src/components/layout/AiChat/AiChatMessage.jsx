@@ -1,3 +1,4 @@
+import Markdown from "react-markdown"
 import "./AiChat.css";
 
 /**
@@ -15,7 +16,15 @@ const AiChatMessage = ({ type, content, msgTime }) => {
 
   return (
     <div className={containerStyle}>
-      <span className="ai-chat-msg-text">{content}</span>
+      <span className="ai-chat-msg-text">
+        {type === "ai" ? (
+          <Markdown>
+            {content}
+          </Markdown>
+        ) : (
+          content
+        )}
+      </span>
       <span className="ai-chat-msg-time">{msgTime}</span>
     </div>
   );
