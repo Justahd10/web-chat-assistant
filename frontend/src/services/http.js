@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-
+console.log(import.meta.env.VITE_N8N_ENDPOINT)
 /**
  * @param {(data: { output: { message: string } }) => void} onSuccess
  */
