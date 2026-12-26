@@ -1,6 +1,6 @@
 .ai-chat-widget-container {
   z-index: 1;
-  position: absolute;
+  position: fixed;
   bottom: 20px;
   right: 20px;
   display: flex;
