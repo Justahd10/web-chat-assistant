@@ -10,4 +10,5 @@
 .product-details-page>div {
   overflow: auto;
   height: 400px;
+  max-width: 100%;
 }
