@@ -16,11 +16,9 @@ const urlPatterns = [
 export default function useAiNavigation() {
   const { AiRequest: { data } } = useAiChat();
   const url = data?.output?.navigation
+  const navigate = useNavigate();
 
-  if (url && validateURL(url)) {
-    const navigate = useNavigate();
-    navigate(url);
-  }
+  if (url && validateURL(url)) navigate(url);
 }
 
 /** 
@@ -28,9 +26,7 @@ export default function useAiNavigation() {
  * @returns {boolean}
  */
 function validateURL(url) {
-  for (const pattern of urlPatterns) {
-    if (pattern.test({ pathname: url })) return true
-  };
-
-  return false
+  return urlPatterns.some(pattern => 
+    pattern.test({ pathname: url })
+  )
 }
