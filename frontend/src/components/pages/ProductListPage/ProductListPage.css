@@ -9,4 +9,5 @@
 
 .product-list-page>div {
   overflow: auto;
+  height: 400px;
 }
