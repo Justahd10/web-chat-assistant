@@ -24,7 +24,7 @@ const router = createBrowserRouter(
     },
     {
       path: "/products/:productSlug",
-      element: <Layout />,
+      element: <Layout pageTitle="Detalhes de produto"/>,
       children: [
         {
           index: true,
@@ -34,7 +34,7 @@ const router = createBrowserRouter(
     },
     {
       path: "/collections/:collectionSlug",
-      element: <Layout />,
+      element: <Layout pageTitle="Produtos"/>,
       children: [
         {
           index: true,

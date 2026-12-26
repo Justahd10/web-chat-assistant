@@ -7,7 +7,8 @@ import { useAiChat } from "../../../contexts/AiChatContext.jsx";
 import useAiNavigation from "../../../hooks/useAiNavigation.js";
 import "./Layout.css";
 
-export default function Layout() {
+/** @param {{ pageTitle: string }} */
+export default function Layout({ pageTitle }) {
   const { isVisible } = useAiChat();
   useAiNavigation();
 
@@ -15,6 +16,7 @@ export default function Layout() {
     <div className="layout">
       <NavBar></NavBar>
       <div className="layout-content">
+        <h1>{pageTitle}</h1>
         <Outlet />
       </div>
       <AiChatWidget />
