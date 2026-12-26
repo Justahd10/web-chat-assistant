@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useAiChat } from "../contexts/AiChatContext";
 
@@ -18,7 +19,9 @@ export default function useAiNavigation() {
   const url = data?.output?.navigation
   const navigate = useNavigate();
 
-  if (url && validateURL(url)) navigate(url);
+  useEffect(() => {
+    if (url && validateURL(url)) navigate(url);
+  }, [data]);
 }
 
 /** 
