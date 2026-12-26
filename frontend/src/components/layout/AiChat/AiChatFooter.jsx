@@ -9,14 +9,14 @@ export default function AiChatFooter() {
   const [userMsg, setUserMsg] = useState("");
   const {
     AiRequest: { isPending }, 
-    appendUsrMessage
+    appendUsrMsg
   } = useAiChat();
 
   const canSent = userMsg.length > 0 && !isPending;
 
   function handleSubmit() {
     if (userMsg?.length > 0) {
-      appendUsrMessage({ type: "usr", content: userMsg });
+      appendUsrMsg({ type: "usr", content: userMsg });
       setUserMsg("");
     }
   };

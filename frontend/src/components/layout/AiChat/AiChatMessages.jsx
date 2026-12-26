@@ -14,16 +14,16 @@ export default function AiChatMessages() {
   } = useAiChat();
   const chatRef = useRef(null);
 
-  useEffect(() => scrollDownChat(chatRef), [chatMsgs]);
+  useEffect(() => {
+    chatRef.current.scrollTop = chatRef.current.scrollHeight
+  }, [chatMsgs]);
 
   return (
     <div className="ai-chat-messages" ref={chatRef}>
       {chatMsgs.map((msg, index) => (
         <AiChatMessage
           key={`${msg.type}-${index}`}
-          type={msg.type}
-          content={msg.content}
-          msgTime={msg.time}
+          {...msg}
         />
       ))}
       {isPending && <AiChatLoading />}
@@ -32,14 +32,4 @@ export default function AiChatMessages() {
       </span>)}
     </div>
   );
-}
-
-/**
- * @param {import("react").RefObject} chatRef 
- */
-function scrollDownChat(chatRef) {
-  if (chatRef.current) {
-    chatRef.current.scrollTop =
-      chatRef.current.scrollHeight
-  }
 }

@@ -12,17 +12,44 @@ const AiChatContext = createContext(null);
 
 export const AiChatProvider = ({ children }) => {
   const [chat, dispatch] = useReducer(aiChatReducer, null, getChatSessionData);
-  const mutation = useAgentMsg();
-  const appendUsrMessage = (msgData) =>
-    appendUsrMsg(msgData, dispatch, mutation);
+  const mutation = useAgentMsg(setAiMsg);
+
+  // on mutation successful
+  /** @param {{ output: { message: string } }} data */
+  function setAiMsg(data) {
+    const msgTime = createMsgTime();
+    const aiMsgData = {
+      type: "ai",
+      content: data.output.message,
+      time: msgTime,
+    };
+
+    dispatch({ type: "CHAT_MESSAGE", payload: aiMsgData });
+  }
 
   useEffect(() => {
-    handleMutationResult(mutation, dispatch);
-  }, [mutation.data]);
+    let sessionData = getChatSessionData();
+
+    sessionData = {
+      ...sessionData,
+      ...chat
+    };
+
+    sessionStorage.setItem("aiChat", JSON.stringify(sessionData));
+
+  }, [chat]);
+
+  function appendUsrMsg(msgData) {
+    msgData.time = createMsgTime();
+    dispatch({ type: "CHAT_MESSAGE", payload: msgData });
+    mutation.mutate({
+      message: msgData.content,
+      sessionId: chat.sessionId
+    });
+  };
 
   /** @param {boolean} isVisible */
   function toggleChatVisibility(isVisible) {
-    setChatVisible(isVisible);
     dispatch({ type: "SET_VISIBILITY", payload: isVisible });
   };
 
@@ -37,14 +64,10 @@ export const AiChatProvider = ({ children }) => {
         chatMsgs: chat.msgs,
         isVisible: chat.isVisible,
         isExpanded: chat.isExpanded,
-        appendUsrMessage,
+        appendUsrMsg,
         toggleChatVisibility,
         toggleChatExpanded,
-        AiRequest: {
-          isPending: mutation?.isPending,
-          isError: mutation?.isError,
-          data: mutation?.data
-        },
+        AiRequest: mutation,
       }}
     >
       {children}
@@ -54,8 +77,7 @@ export const AiChatProvider = ({ children }) => {
 
 function aiChatReducer(state, action) {
   switch (action.type) {
-    case "USER_MESSAGE":
-    case "AI_MESSAGE":
+    case "CHAT_MESSAGE":
       return { ...state, msgs: [...state.msgs, action.payload] };
     case "SET_VISIBILITY":
       return { ...state, isVisible: action.payload };
@@ -67,36 +89,10 @@ function aiChatReducer(state, action) {
 }
 
 function createMsgTime() {
-  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-
   return new Date().toLocaleTimeString("pt-BR", {
-    timeZone: tz,
     hour: "2-digit",
     minute: "2-digit",
   });
-}
-
-/** @param {boolean} isVisible  */
-function setChatVisible(isVisible) {
-  let sessionData = getChatSessionData();
-
-  sessionData = {
-    ...sessionData,
-    isVisible: isVisible
-  };
-
-  helpSessionData(sessionData);
-}
-
-function updateMsgs(msgData) {
-  let sessionData = getChatSessionData();
-
-  sessionData = {
-    ...sessionData,
-    msgs: [...sessionData.msgs, msgData],
-  };
-
-  helpSessionData(sessionData);
 }
 
 /** @returns {ChatState} */
@@ -104,45 +100,15 @@ function getChatSessionData() {
   let sessionData = sessionStorage.getItem("aiChat");
 
   if (sessionData) return JSON.parse(sessionData);
-  
+
   sessionData = {
     msgs: [],
     isVisible: false,
     isExpanded: false,
+    sessionId: crypto.randomUUID()
   };
 
-  helpSessionData(sessionData);
-}
-
-/** @param {ChatState} obj */
-function helpSessionData(obj) {
-  sessionStorage.setItem("aiChat", JSON.stringify(obj));
-
-  return obj;
-}
-
-function appendUsrMsg(msgData, dispatch, mutation) {
-  msgData.time = createMsgTime();
-  updateMsgs(msgData);
-
-  dispatch({ type: "USER_MESSAGE", payload: msgData });
-  mutation.mutate({
-    message: msgData.content,
-  });
-}
-
-function handleMutationResult(mutation, dispatch) {
-  if (mutation.data) {
-    const msgTime = createMsgTime();
-    const aiMsgData = {
-      type: "ai",
-      content: mutation.data.output.message,
-      time: msgTime,
-    };
-
-    updateMsgs(aiMsgData);
-    dispatch({ type: "AI_MESSAGE", payload: aiMsgData });
-  }
+  return sessionData;
 }
 
 export function useAiChat() {

@@ -11,8 +11,8 @@ import "./AiChat.css";
 /**
  * @param {AiChatMsgProps} props
  */
-const AiChatMessage = ({ type, content, msgTime }) => {
-  const containerStyle = resolveMsgStyles(type);
+export default function AiChatMessage({ type, content, time }) {
+  const containerStyle = type === "usr" ? "usr-msg" : "ai-msg";
 
   return (
     <div className={containerStyle}>
@@ -25,20 +25,7 @@ const AiChatMessage = ({ type, content, msgTime }) => {
           content
         )}
       </span>
-      <span className="ai-chat-msg-time">{msgTime}</span>
+      <span className="ai-chat-msg-time">{time}</span>
     </div>
   );
 };
-
-/**
- * @param {string} msgType
- */
-function resolveMsgStyles(msgType) {
-  if (msgType === "usr") {
-    return "usr-msg";
-  }
-
-  return "ai-msg";
-}
-
-export default AiChatMessage;

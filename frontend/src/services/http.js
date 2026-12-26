@@ -1,59 +1,47 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 
-export function useAgentMsg() {
-  const mutation = useMutation({
+/**
+ * @param {(data: { output: { message: string } }) => void} onSuccess
+ */
+export function useAgentMsg(onSuccess) {
+  return useMutation({
     mutationKey: ["agents", "message"],
-    mutationFn: async ({ message }) => {
+    mutationFn: async ({ message, sessionId }) => {
       const response = await fetch(import.meta.env.VITE_N8N_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          userMessage: message
+          userMessage: message,
+          sessionId
         })
       });
       
-      return helpResData(response);
+      return await response.json();
     },
+    onSuccess: (data) => onSuccess(data)
   });
-
-  return mutation;
 }
 
-/** @param {string} slug  */
-export function useGetCollection(slug) {
-  const query = useQuery({
-    queryKey: ["collections", slug],
+/**
+ * @param {"collection" | "details"} key 
+ * @param {string} slug 
+ */
+export function useProducts(key, slug) {
+  const urls = {
+    collection: ".collection.slug=",
+    details: ".slug="
+  };
+  let url = "http://localhost:3000/products?identify";
+  url = url + urls[key] + slug;
+
+  return useQuery({
+    queryKey: [key, slug],
     queryFn: async () => {
-      const url = `http://localhost:3000/products?identify.collection.slug=${slug}`;
       const response = await fetch(url);
 
-      return helpResData(response);
+      return await response.json();
     }
   });
-
-  return query;
-}
-
-/** @param {string} slug  */
-export function useGetProduct(slug) {
-  const query = useQuery({
-    queryKey: ["products", slug],
-    queryFn: async () => {
-      const url = `http://localhost:3000/products?identify.slug=${slug}`;
-      const response = await fetch(url);
-
-      return helpResData(response);
-    }
-  });
-
-  return query;
-}
-
-/** @param {Response} res */
-async function helpResData(res) {
-  const data = await res.json();
-
-  return data;
 }
