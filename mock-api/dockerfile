@@ -1,0 +1,17 @@
+# Etapa única de preparação
+FROM node:24-alpine
+
+WORKDIR /app
+
+# Dependências
+COPY package*.json ./
+RUN npm ci
+
+# Passagem de código fonte
+COPY . .
+
+# Porta do serviço
+EXPOSE 3000
+
+# O --host 0.0.0.0 é obrigatório para aceitar conexões de fora do container
+CMD ["npx", "json-server", "products.example.json", "--host", "0.0.0.0", "--port", "3000"]
