@@ -1,7 +1,5 @@
 import { createContext, useContext, useEffect, useReducer } from "react";
-import { useAgentMsg } from "../services/http-client/services/agents.js";
-
-const AiChatContext = createContext(null);
+import { useAgentMsg } from "../services/http.js";
 
 /**
  * @typedef {object} ChatState
@@ -10,15 +8,10 @@ const AiChatContext = createContext(null);
  * @property {import("../components/layout/AiChat/AiChatMessage.jsx").AiChatMsgProps} msgs
  */
 
-/** @type {ChatState} */
-const initialChatState = {
-  isVisible: false,
-  isExpanded: false,
-  msgs: getChatSessionMsgs(),
-};
+const AiChatContext = createContext(null);
 
 export const AiChatProvider = ({ children }) => {
-  const [chat, dispatch] = useReducer(aiChatReducer, initialChatState);
+  const [chat, dispatch] = useReducer(aiChatReducer, null, getChatSessionData);
   const mutation = useAgentMsg();
   const appendUsrMessage = (msgData) =>
     appendUsrMsg(msgData, dispatch, mutation);
@@ -27,6 +20,17 @@ export const AiChatProvider = ({ children }) => {
     handleMutationResult(mutation, dispatch);
   }, [mutation.data]);
 
+  /** @param {boolean} isVisible */
+  function toggleChatVisibility(isVisible) {
+    setChatVisible(isVisible);
+    dispatch({ type: "SET_VISIBILITY", payload: isVisible });
+  };
+
+  /** @param {boolean} isExpanded  */
+  function toggleChatExpanded(isExpanded) {
+    dispatch({ type: "SET_EXPANDED", payload: isExpanded });
+  };
+
   return (
     <AiChatContext.Provider
       value={{
@@ -34,13 +38,12 @@ export const AiChatProvider = ({ children }) => {
         isVisible: chat.isVisible,
         isExpanded: chat.isExpanded,
         appendUsrMessage,
-        setChatVisibility: (isVisible) =>
-          dispatch({ type: "SET_VISIBILITY", payload: isVisible }),
-        setChatExpanded: (isExpanded) =>
-          dispatch({ type: "SET_EXPANDED", payload: isExpanded }),
+        toggleChatVisibility,
+        toggleChatExpanded,
         AiRequest: {
           isPending: mutation?.isPending,
           isError: mutation?.isError,
+          data: mutation?.data
         },
       }}
     >
@@ -73,46 +76,54 @@ function createMsgTime() {
   });
 }
 
+/** @param {boolean} isVisible  */
+function setChatVisible(isVisible) {
+  let sessionData = getChatSessionData();
+
+  sessionData = {
+    ...sessionData,
+    isVisible: isVisible
+  };
+
+  helpSessionData(sessionData);
+}
+
+function updateMsgs(msgData) {
+  let sessionData = getChatSessionData();
+
+  sessionData = {
+    ...sessionData,
+    msgs: [...sessionData.msgs, msgData],
+  };
+
+  helpSessionData(sessionData);
+}
+
+/** @returns {ChatState} */
 function getChatSessionData() {
   let sessionData = sessionStorage.getItem("aiChat");
 
   if (sessionData) return JSON.parse(sessionData);
+  
+  sessionData = {
+    msgs: [],
+    isVisible: false,
+    isExpanded: false,
+  };
 
-  return sessionData;
+  helpSessionData(sessionData);
 }
 
-function updateMsgsSession(msgData) {
-  let sessionData = getChatSessionData();
+/** @param {ChatState} obj */
+function helpSessionData(obj) {
+  sessionStorage.setItem("aiChat", JSON.stringify(obj));
 
-  sessionData = JSON.stringify({
-    ...sessionData,
-    msgs: [...sessionData.msgs, msgData],
-  });
-
-  sessionStorage.setItem("aiChat", sessionData);
-
-  return JSON.parse(sessionData);
-}
-
-function getChatSessionMsgs() {
-  const sessionData = getChatSessionData();
-
-  if (!sessionData) {
-    const chatData = JSON.stringify({
-      msgs: [],
-    });
-
-    sessionStorage.setItem("aiChat", chatData);
-
-    return [];
-  }
-
-  return sessionData.msgs;
+  return obj;
 }
 
 function appendUsrMsg(msgData, dispatch, mutation) {
   msgData.time = createMsgTime();
-  updateMsgsSession(msgData);
+  updateMsgs(msgData);
 
   dispatch({ type: "USER_MESSAGE", payload: msgData });
   mutation.mutate({
@@ -125,11 +136,11 @@ function handleMutationResult(mutation, dispatch) {
     const msgTime = createMsgTime();
     const aiMsgData = {
       type: "ai",
-      content: mutation.data.responseMessage,
+      content: mutation.data.output.message,
       time: msgTime,
     };
 
-    updateMsgsSession(aiMsgData);
+    updateMsgs(aiMsgData);
     dispatch({ type: "AI_MESSAGE", payload: aiMsgData });
   }
 }
