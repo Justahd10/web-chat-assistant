@@ -1,0 +1,319 @@
+{
+  "products": [
+    {
+      "identify": {
+        "id": "prod-002",
+        "sku": "CAT-BIB-002",
+        "name": "Bíblia Sagrada de Jerusalém",
+        "slug": "biblia-sagrada-de-jerusalem",
+        "collection": {
+          "name": "Bíblias",
+          "slug": "biblias"
+        }
+      },
+      "price": {
+        "current": 149.9,
+        "previous": 149.9
+      },
+      "media": {
+        "images": {
+          "main": "/images/products/biblia-jerusalem.jpg",
+          "alt": [
+            "Bíblia de Jerusalém aberta",
+            "Detalhe da capa dura da Bíblia de Jerusalém"
+          ]
+        },
+        "labels": []
+      },
+      "attributes": {
+        "weight": {
+          "value": 1180,
+          "unit": "g"
+        },
+        "size": {
+          "value": 24,
+          "unit": "cm"
+        },
+        "materials": [
+          "papel",
+          "papelão",
+          "tecido"
+        ]
+      }
+    },
+    {
+      "identify": {
+        "id": "prod-003",
+        "sku": "CAT-BIB-003",
+        "name": "Bíblia Sagrada Infantil Ilustrada",
+        "slug": "biblia-sagrada-infantil-ilustrada",
+        "collection": {
+          "name": "Bíblias",
+          "slug": "biblias"
+        }
+      },
+      "price": {
+        "current": 64.9,
+        "previous": 74.9
+      },
+      "media": {
+        "images": {
+          "main": "/images/products/biblia-infantil.jpg",
+          "alt": [
+            "Bíblia infantil ilustrada com capa colorida"
+          ]
+        },
+        "labels": [
+          {
+            "text": "Infantil",
+            "color": "#1976D2"
+          },
+          {
+            "text": "Oferta",
+            "color": "#C62828"
+          }
+        ]
+      },
+      "attributes": {
+        "weight": {
+          "value": 540,
+          "unit": "g"
+        },
+        "size": {
+          "value": 20,
+          "unit": "cm"
+        },
+        "materials": [
+          "papel",
+          "papelão"
+        ]
+      }
+    },
+    {
+      "identify": {
+        "id": "prod-004",
+        "sku": "CAT-ROS-001",
+        "name": "Terço de Nossa Senhora Aparecida",
+        "slug": "terco-nossa-senhora-aparecida",
+        "collection": {
+          "name": "Terços",
+          "slug": "tercos"
+        }
+      },
+      "price": {
+        "current": 29.9,
+        "previous": 29.9
+      },
+      "media": {
+        "images": {
+          "main": "/images/products/terco-aparecida.jpg",
+          "alt": [
+            "Terço azul de Nossa Senhora Aparecida"
+          ]
+        },
+        "labels": [
+          {
+            "text": "Mais vendido",
+            "color": "#2E7D32"
+          }
+        ]
+      },
+      "attributes": {
+        "weight": {
+          "value": 38,
+          "unit": "g"
+        },
+        "size": {
+          "value": 42,
+          "unit": "cm"
+        },
+        "materials": [
+          "contas de acrílico",
+          "metal"
+        ]
+      }
+    },
+    {
+      "identify": {
+        "id": "prod-009",
+        "sku": "CAT-MED-002",
+        "name": "Medalha Milagrosa Prateada",
+        "slug": "medalha-milagrosa-prateada",
+        "collection": {
+          "name": "Medalhas",
+          "slug": "medalhas"
+        }
+      },
+      "price": {
+        "current": 16.9,
+        "previous": 16.9
+      },
+      "media": {
+        "images": {
+          "main": "/images/products/medalha-milagrosa.jpg",
+          "alt": [
+            "Medalha oval de Nossa Senhora das Graças"
+          ]
+        },
+        "labels": []
+      },
+      "attributes": {
+        "weight": {
+          "value": 6,
+          "unit": "g"
+        },
+        "size": {
+          "value": 2.2,
+          "unit": "cm"
+        },
+        "materials": [
+          "liga metálica"
+        ]
+      }
+    },
+    {
+      "identify": {
+        "id": "prod-018",
+        "sku": "CAT-EST-006",
+        "name": "Imagem de São Miguel Arcanjo",
+        "slug": "imagem-sao-miguel-arcanjo",
+        "collection": {
+          "name": "Imagens",
+          "slug": "imagens"
+        }
+      },
+      "price": {
+        "current": 159.9,
+        "previous": 179.9
+      },
+      "media": {
+        "images": {
+          "main": "/images/products/imagem-sao-miguel.jpg",
+          "alt": [
+            "Imagem de São Miguel Arcanjo com espada"
+          ]
+        },
+        "labels": [
+          {
+            "text": "Oferta",
+            "color": "#C62828"
+          },
+          {
+            "text": "Destaque",
+            "color": "#1565C0"
+          }
+        ]
+      },
+      "attributes": {
+        "weight": {
+          "value": 1050,
+          "unit": "g"
+        },
+        "size": {
+          "value": 35,
+          "unit": "cm"
+        },
+        "materials": [
+          "resina",
+          "pintura"
+        ]
+      }
+    },
+    {
+      "identify": {
+        "id": "prod-048",
+        "sku": "CAT-ROS-007",
+        "name": "Terço de Pulso em Silicone",
+        "slug": "terco-pulso-silicone",
+        "collection": {
+          "name": "Terços",
+          "slug": "tercos"
+        }
+      },
+      "price": {
+        "current": 11.9,
+        "previous": 14.9
+      },
+      "media": {
+        "images": {
+          "main": "/images/products/terco-pulso-silicone.jpg",
+          "alt": [
+            "Terço de pulso azul com contas de silicone"
+          ]
+        },
+        "labels": [
+          {
+            "text": "Oferta",
+            "color": "#C62828"
+          },
+          {
+            "text": "Presente",
+            "color": "#6A1B9A"
+          }
+        ]
+      },
+      "attributes": {
+        "weight": {
+          "value": 10,
+          "unit": "g"
+        },
+        "size": {
+          "value": 18,
+          "unit": "cm"
+        },
+        "materials": [
+          "silicone",
+          "metal"
+        ]
+      }
+    },
+    {
+      "identify": {
+        "id": "prod-049",
+        "sku": "CAT-EST-015",
+        "name": "Presépio em Miniatura",
+        "slug": "presepio-miniatura",
+        "collection": {
+          "name": "Imagens",
+          "slug": "imagens"
+        }
+      },
+      "price": {
+        "current": 149.9,
+        "previous": 169.9
+      },
+      "media": {
+        "images": {
+          "main": "/images/products/presepio-miniatura.jpg",
+          "alt": [
+            "Presépio em miniatura com a Sagrada Família"
+          ]
+        },
+        "labels": [
+          {
+            "text": "Oferta",
+            "color": "#C62828"
+          },
+          {
+            "text": "Natal",
+            "color": "#2E7D32"
+          }
+        ]
+      },
+      "attributes": {
+        "weight": {
+          "value": 980,
+          "unit": "g"
+        },
+        "size": {
+          "value": 18,
+          "unit": "cm"
+        },
+        "materials": [
+          "resina",
+          "pintura"
+        ]
+      }
+    }
+  ]
+}
