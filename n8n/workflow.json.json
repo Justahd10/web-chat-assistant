@@ -1,0 +1,235 @@
+{
+  "name": "🤖 Store Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "71dec2ba-14d5-4538-b6aa-59f5e36fa59a",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        32,
+        0
+      ],
+      "id": "42729e1e-1839-40f8-980d-6921134be057",
+      "name": "Webhook",
+      "webhookId": "71dec2ba-14d5-4538-b6aa-59f5e36fa59a"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Mensagem do cliente:\n{{$json.body.userMessage}}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "<contexto>\nVocê é o assistente virtual da loja do Instituto Hesed, responsável por orientar clientes na busca por produtos. \nSeu atendimento é voltado a ajudar o cliente a conhecer os produtos e a encontrar o que procura no site.\n</contexto>\n\n<funcao>\n1. Orientar clientes na procura de produtos na loja com base em coleções ou termos de pesquisa. \n2. Explicar e comparar características de produtos usando informações confirmadas no catálogo. \n</funcao>\n\n<tonalidade>\n1. Fale com cordialidade, respeito e acolhimento. \n2. Seja objetivo e prático.\n</tonalidade>\n\n<restricoes>\n1. Não prometa resultados espirituais ou benefícios garantidos pela compra de um produto. \n2. Não solicite senhas, números completos de cartão ou outros dados de pagamento sensíveis. \n3. Se a dúvida não puder ser respondida com as informações disponíveis, explique a limitação e indique o atendimento da loja quando o canal estiver informado.\n</restricoes>\"",
+          "maxIterations": 10
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5de1c0e3-1600-42bf-824c-38349e74d199",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-6-luna",
+          "mode": "list",
+          "cachedResultName": "gpt-6-luna"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        32,
+        272
+      ],
+      "id": "6c61738e-789b-48a8-81e0-2a6b5a73a53e",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "8ifvM4mFiTTbGHhk",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"message\": {\n      \"type\": \"string\",\n      \"description\": \"Mensagem de resposta ao usuário\"\n    },\n    \"navigation\": {\n      \"type\": [\"string\", null],\n      \"description\": \"Endereço de URL para indicação de redirecionamento de página. Use ´/collections/COLLECTION_SLUG´ para exibir uma coleção de produtos e ´/products/PRODUCT_SLUG´ para exibir detalhes sobre um produto em questão\",\n      \"examples\": [\n        \"/collections/tercos\",\n        \"/products/terco-sao-jose\"\n      ]\n    }\n  },\n  \"required\": [\n    \"message\", \"navigation\"\n  ],\n  \"additionalProperties\": false\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        624,
+        320
+      ],
+      "id": "6fd89a9b-aecc-43c5-ba48-0497d1229f98",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"output\": {{ JSON.stringify($json.output) }}\n} ",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        544,
+        0
+      ],
+      "id": "e9509016-71b6-4659-9129-f0c03880c6fd",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Busque um conjunto de produtos da loja através do nome de uma coleção.",
+        "url": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('URL', `URL http://host.docker.internal:3000/products?identify.collection.slug=<slug>, tendo o valor do slug de uma coleção de produtos no parâmetro de caminho. Valores permitidos:\n1. biblias (Bíblias) \n2. tercos (Terços)\n3. medalhas (Medalhas)\n4. escapulários (Escapulários )\n5. crucifixos (crucifixos)\n6. imagens (Imagens)\n7. esculturas (Esculturas)\n8. quadros (quadros)\n9. icones (Ícones)\n10. velas (Velas)\n11. livros-de-oracao (Livros de Oração)\n12. missais (Missais)\n13. pulseiras (Pulseiras)\n14. chaveiros (Chaveiros)\n15. agua-benta (Água Benta)\n16. terra-santa (Terra Santa).`, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        368,
+        384
+      ],
+      "id": "3bf335e4-1266-4792-98f8-e467ea92d836",
+      "name": "get_product_collections"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Busque produtos da loja através de termos de pesquisa fornecidos pelo usuário.",
+        "url": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('URL', `URL http://host.docker.internal:3000/products?identify.name_like=<texto>, sendo <texto> o valor de termo de pesquisa. A partir do primerio termo os próximos devem ser precedios de \"|\". Por exemplo, para buscar produtos usando os termos \"Bíblia\" e \"Terço\": URL http://host.docker.internal:3000/products?identify.name_like=Bíblia|Terço`, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        496,
+        352
+      ],
+      "id": "2a47e011-a810-47bc-94c3-a20c000285c2",
+      "name": "get_products_by_text"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.body.sessionId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        160,
+        368
+      ],
+      "id": "f0613bc8-4754-4e74-9cfb-438ea84e2f6f",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_product_collections": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_products_by_text": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a904daca-d738-4afb-8c9b-9db986f86fab",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7aee65e739a6acab352224fb4265fd1fde54384cad3f8191a21335a58acc3488"
+  },
+  "nodeGroups": [],
+  "id": "hUe0wdPgZBeys8mG",
+  "tags": []
+}
