@@ -6,8 +6,13 @@ import { useAiChat } from "../../../contexts/AiChatContext.jsx";
 import "./AiChat.css";
 
 export default function AiChatFooter() {
-  const [userMsg, setUserMsg] = useState(null);
-  const { appendUsrMessage } = useAiChat();
+  const [userMsg, setUserMsg] = useState("");
+  const {
+    AiRequest: { isPending }, 
+    appendUsrMessage
+  } = useAiChat();
+
+  const canSent = userMsg.length > 0 && !isPending;
 
   function handleSubmit() {
     if (userMsg?.length > 0) {
@@ -17,7 +22,7 @@ export default function AiChatFooter() {
   };
 
   function handleKeyDown(event) {
-    if (event.key === "Enter" && !event.shiftKey) {
+    if (event.key === "Enter" && !event.shiftKey && canSent) {
       event.preventDefault();
       handleSubmit();
     }
@@ -30,12 +35,13 @@ export default function AiChatFooter() {
         value={userMsg ?? ""}
         onChange={(event) => setUserMsg(event.target.value)}
         onKeyDown={handleKeyDown}
+        disabled={isPending}
       />
       <Button
         type="button"
         variant="primary"
         onClick={handleSubmit}
-        disabled={userMsg === null || userMsg.length === 0}
+        disabled={!canSent}
       >
         <Icon 
           name="chatSend"

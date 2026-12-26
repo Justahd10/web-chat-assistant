@@ -3,7 +3,7 @@ import Icon from "../../common/Icon/Icon.jsx";
 import { useAiChat } from "../../../contexts/AiChatContext.jsx";
 
 export default function AiChatExpandButton() {
-  const { isExpanded, setChatExpanded } = useAiChat();
+  const { isExpanded, toggleChatExpanded } = useAiChat();
   const iconName = isExpanded ? "chatCollapse" : "chatExpand";
   const label = isExpanded ? "Recolher chat" : "Expandir chat";
 
@@ -11,7 +11,7 @@ export default function AiChatExpandButton() {
     <Button
       type="button"
       variant="secondary"
-      onClick={() => setChatExpanded(!isExpanded)}
+      onClick={() => toggleChatExpanded(!isExpanded)}
       aria-label={label}
       aria-expanded={isExpanded}
       title={label}

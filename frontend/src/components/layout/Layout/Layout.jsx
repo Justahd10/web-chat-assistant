@@ -4,10 +4,12 @@ import AiChat from "../AiChat/AiChat.jsx";
 import AiChatWidget from "../AiChat/AiChatWidget.jsx";
 import { Outlet } from "react-router";
 import { useAiChat } from "../../../contexts/AiChatContext.jsx";
+import useAiNavigation from "../../../hooks/useAiNavigation.js";
 import "./Layout.css";
 
 export default function Layout() {
   const { isVisible } = useAiChat();
+  useAiNavigation();
 
   return (
     <div className="layout">

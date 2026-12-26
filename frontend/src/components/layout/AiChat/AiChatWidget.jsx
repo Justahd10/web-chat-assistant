@@ -6,7 +6,7 @@ import "./AiChat.css";
 const iconStyle = { width: "40px", fill: "var(--color-gold-500)" };
 
 export default function AiChatWidget() {
-  const { setChatVisibility } = useAiChat();
+  const { toggleChatVisibility } = useAiChat();
 
   return (
     <div className="ai-chat-widget-container">
@@ -14,7 +14,7 @@ export default function AiChatWidget() {
         type="button"
         variant="secondary"
         className="ai-chat-widget"
-        onClick={() => setChatVisibility(true)}
+        onClick={() => toggleChatVisibility(true)}
         aria-label="Abrir chat de IA"
         title="Abrir chat de IA"
       >
