@@ -1,0 +1,60 @@
+services:
+  frontend:
+    image: frontend:1.0
+    container_name: frontend
+    ports:
+      - "5173:80"
+    networks:
+      - webchat_net
+    depends_on:
+      - n8n
+    restart: unless-stopped
+  json-server:
+    image: json-server:1.0
+    container_name: json-server
+    ports:
+      - "3000:3000"
+    networks:
+      - webchat_net
+    restart: unless-stopped
+  n8n:
+    image: n8nio/n8n
+    container_name: n8n
+    volumes:
+      - n8n_data:/home/node/.n8n
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=America/Fortaleza
+      - TZ=America/Fortaleza
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+      - N8N_WEBHOOK_URL=https://floppier-horace-happier.ngrok-free.dev
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1024M
+    networks:
+      - webchat_net
+    restart: unless-stopped
+  ngrok:
+    image: ngrok/ngrok
+    container_name: ngrok
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+    command: ["http", "n8n:5678"]
+    networks:
+      - webchat_net
+    depends_on:
+      - n8n
+    restart: unless-stopped
+
+volumes:
+  # Utilizar volume externo
+  n8n_data:
+    external: true
+    name: n8n_data
+
+networks:
+  webchat_net:
+    driver: bridge
